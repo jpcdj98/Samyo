@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store administration – Samyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bottle" viewBox="0 0 100 150"><rect x="38" y="4" width="24" height="26" rx="5" fill="#2A1740"/><rect x="43" y="30" width="14" height="10" fill="#8E7AA8"/><rect x="14" y="40" width="72" height="104" rx="22" fill="var(--bottle)"/><rect x="22" y="52" width="9" height="74" rx="4.5" fill="#fff" opacity=".4"/><rect x="34" y="82" width="44" height="28" rx="4" fill="#fff" opacity=".85"/><rect x="40" y="90" width="32" height="3" rx="1.5" fill="#2A1740"/><rect x="40" y="97" width="20" height="3" rx="1.5" fill="#2A1740" opacity=".5"/></symbol></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="container">
+  <header class="site-header"><a class="brand" href="index.html">Samyo</a>
+    <nav class="nav" aria-label="Main"><a class="nav__link" href="shop.html">Shop</a><a class="nav__link" href="orders.html">Orders</a><a class="nav__link" href="login.html">Login</a><a class="nav__link" href="cart.html">Cart<span class="nav__badge">0</span></a><a class="nav__link" href="admin.html" aria-current="page">Admin</a></nav>
+  </header>
+  <main id="main" class="page">
+    <h1 class="page__title" style="font-size:clamp(32px,5vw,48px)">Store administration</h1>
+    <p id="admin-message" class="form-message" role="status"></p>
+    <section class="section"><h2>Products and inventory</h2>
+      <form id="product-form" class="panel admin-form">
+        <input id="edit-slug" type="hidden">
+        <div class="form-row">
+          <div><label class="label" for="slug">Product slug</label><input class="input" id="slug" name="slug" pattern="[a-z0-9-]+" required></div>
+          <div><label class="label" for="product-name">Name</label><input class="input" id="product-name" name="name" maxlength="100" required></div>
+        </div>
+        <div class="form-row">
+          <div><label class="label" for="category">Category</label><select class="input" id="category" name="category" required><option value="floral">Floral</option><option value="fresh">Fresh</option><option value="woody">Woody</option><option value="sweet">Sweet</option></select></div>
+          <div><label class="label" for="stock">Stock</label><input class="input" id="stock" name="stock" type="number" min="0" step="1" value="0" required></div>
+        </div>
+        <label class="label" for="description">Description</label><textarea class="input" id="description" name="description" rows="2"></textarea>
+        <fieldset class="form-group"><legend>Price by bottle size (leave blank to omit a size)</legend>
+          <div class="form-row"><div><label class="label" for="price30">30 ml price</label><input class="input" id="price30" name="price30" type="number" min="0" step="1"></div>
+            <div><label class="label" for="price50">50 ml price</label><input class="input" id="price50" name="price50" type="number" min="0" step="1"></div></div>
+          <label class="label" for="price100">100 ml price</label><input class="input" id="price100" name="price100" type="number" min="0" step="1">
+        </fieldset>
+        <div class="form-row">
+          <div><label class="label" for="note-top">Top notes</label><input class="input" id="note-top" name="noteTop"></div>
+          <div><label class="label" for="note-heart">Heart notes</label><input class="input" id="note-heart" name="noteHeart"></div>
+        </div>
+        <label class="label" for="note-base">Base notes</label><input class="input" id="note-base" name="noteBase">
+        <div class="form-row">
+          <div><label class="label" for="tint">Background color</label><input class="input color-input" id="tint" name="tint" type="color" value="#F7F3FF"></div>
+          <div><label class="label" for="bottle">Bottle color</label><input class="input color-input" id="bottle" name="bottle" type="color" value="#CBB8F0"></div>
+        </div>
+        <button id="product-submit" class="btn" type="submit">Add product</button>
+        <button id="product-reset" class="btn btn--ghost" type="button">Clear form</button>
+      </form>
+      <div id="admin-products" class="admin-list"></div>
+    </section>
+    <section class="section"><h2>Orders</h2><div id="admin-orders" class="admin-list"></div></section>
+    <section class="section"><h2>Customer accounts</h2><p class="muted">Create, edit, deactivate, and reactivate customer accounts. Deactivated accounts retain their order history; admin roles cannot be changed here.</p>
+      <form id="customer-form" class="panel admin-form">
+        <input id="customer-id" type="hidden">
+        <div class="form-row">
+          <div><label class="label" for="customer-name">Name</label><input class="input" id="customer-name" name="name" maxlength="80" required></div>
+          <div><label class="label" for="customer-email">Email</label><input class="input" id="customer-email" name="email" type="email" required></div>
+        </div>
+        <label class="label" for="customer-password">Password</label><input class="input" id="customer-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+        <button id="customer-submit" class="btn" type="submit">Create customer</button>
+        <button id="customer-reset" class="btn btn--ghost" type="button">Clear form</button>
+      </form>
+      <div id="admin-users" class="admin-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Store administration · Samyo</p></footer>
+</div>
+<script src="js/app.js"></script><script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,8 +1,21 @@
-# Samyo front end (HTML + CSS)
+# Samyo storefront
 
-Static pages, no JavaScript yet.
+The storefront is served by the Express API at `http://localhost:3000`. It uses
+plain HTML, CSS, and JavaScript and reads its product, cart, and order data from
+the MongoDB-backed API.
 
-- index.html, shop.html, product.html, cart.html, checkout.html, confirmation.html, orders.html
-- css/styles.css: tokens, base, layout, components, pages
+## Customer flow
 
-Back-end hooks: `<!-- BACKEND -->` comments mark where lists load; `data-product-id` and `data-order-id` carry record ids; forms already have `name` attributes and `action` targets.
+Register or log in, browse the live catalog, add items to your account's cart,
+and place an order. Each cart is stored in MongoDB for its owning user. Logging
+in as another user loads that user's separate cart. The server recalculates
+prices and checks stock when creating an order.
+
+GCash and Maya are recorded as pending manual payment methods. The site does
+not process or collect online payment credentials.
+
+## Administration
+
+Admins can manage products, inventory, and order status at `admin.html`.
+Customer registration always creates a customer account. Create the first admin
+using the safe bootstrap instructions in `../samyo-api/README.md`.
